@@ -13,11 +13,6 @@
 #include "ndir32.h"
 #include "conio32.h"
 
-//lint -esym(759, getcolor) header declaration for symbol could be moved from header to module
-
-//lint -esym(745, process_exclusions)  function has no explicit type or class, int assumed
-//lint -esym(533, process_exclusions)  function should return a value (see line 200)
-
 //*************************************************************
 #define  MAX_EXCL_COUNT    20
 static TCHAR excl[MAX_EXCL_COUNT][MAX_EXT_SIZE+1] ; //  allocate dynamically??
@@ -36,16 +31,43 @@ void update_exclusion_list(TCHAR *extptr)
    }
 }
 
+//*************************************************************
+//  Compare file list against exclusion list, then remove 
+//  excluded files.  For now, this will seek only extensions.
+//*************************************************************
+static void process_exclusions (void)
+{
+   // dump_target(_T("sorted element(s)\n"));
+   for (int idxExcl = 0; idxExcl < exclcount; idxExcl++) {
+      unsigned idxHead ;
+      unsigned ltcount = flist.size() ;
+      // dputsf(L"lcount (before): %u\n", ltcount);
+      for (idxHead=0 ; idxHead< ltcount ; idxHead++) {
+         // ftemp = flist[idxHead];
+try_next_element:
+         if (strcmpiwc (flist[idxHead].ext.c_str(), excl[idxExcl])) {
+            //  Scan file name and extension for equality.
+            //  If both filename and extension are equal, delete one.
+            flist.erase(flist.begin()+idxHead) ;
+            ltcount-- ;
+            //  we don't want to increment idxHead after deleting element;
+            //  it is now pointing to the next element in array
+            if (idxHead < ltcount) {
+               goto try_next_element ;
+            }
+         }
+      }  //lint !e850 
+      filecount = flist.size() ;
+      // dputsf(L"lcount (after): %u/%u\n", ltcount, filecount);
+      // syslog(_T("target size: %u elements\n"), target.size());
+   }
+   // dump_target(_T("erased element(s)\n"));
+}
+
 //*********************************************************************
 //  delete contents of existing file list
 //  If tcount == 1, there *cannot* be multiple filespecs, can there??
 //*********************************************************************
-//lint -esym(532, clear_existing_file_list)
-//lint -esym(533, clear_existing_file_list)
-//lint -esym(714, clear_existing_file_list)
-//lint -esym(745, clear_existing_file_list)
-//lint -esym(759, clear_existing_file_list)
-//lint -esym(765, clear_existing_file_list)
 void clear_existing_file_list(void)
 {
    flist.clear() ;
@@ -223,39 +245,6 @@ search_next_file:
    }
 
    FindClose (handle);
-}
-
-//*************************************************************
-//  Compare file list against exclusion list, then remove 
-//  excluded files.  For now, this will seek only extensions.
-//*************************************************************
-static void process_exclusions (void)
-{
-   // dump_target(_T("sorted element(s)\n"));
-   for (int idxExcl = 0; idxExcl < exclcount; idxExcl++) {
-      unsigned idxHead ;
-      unsigned ltcount = flist.size() ;
-      // dputsf(L"lcount (before): %u\n", ltcount);
-      for (idxHead=0 ; idxHead< ltcount ; idxHead++) {
-         // ftemp = flist[idxHead];
-try_next_element:
-         if (strcmpiwc (flist[idxHead].ext.c_str(), excl[idxExcl])) {
-            //  Scan file name and extension for equality.
-            //  If both filename and extension are equal, delete one.
-            flist.erase(flist.begin()+idxHead) ;
-            ltcount-- ;
-            //  we don't want to increment idxHead after deleting element;
-            //  it is now pointing to the next element in array
-            if (idxHead < ltcount) {
-               goto try_next_element ;
-            }
-         }
-      }  //lint !e850 
-      filecount = flist.size() ;
-      // dputsf(L"lcount (after): %u/%u\n", ltcount, filecount);
-      // syslog(_T("target size: %u elements\n"), target.size());
-   }
-   // dump_target(_T("erased element(s)\n"));
 }
 
 //*********************************************************

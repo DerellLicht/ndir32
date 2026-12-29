@@ -130,6 +130,8 @@ L"            (This format can be redirected to a batch file)",
 L"   [\"string\"  specifies a string BEFORE each filename (Batch mode)",
 L"   ]\"string\"  specifies a string AFTER  each filename (Batch mode)",
 L" ",
+L"   !\"filespec\"  excludes filenames matching filespec from the listing",
+L" ",
 L"NOTE: items with a * after the flag are TOGGLES",
 L" ",
 } ;
