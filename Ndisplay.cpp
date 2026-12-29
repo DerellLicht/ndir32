@@ -83,6 +83,44 @@ void display_logo (void)
    set_text_attr (n.colordefalt);
 }
 
+#ifdef _WIN64
+//*****************************************************************************
+// Claude: print "=====> target" on a second line for a symlink, junction or
+// app execution alias.  Used for BOTH files and folders.  Other reparse points
+// (OneDrive cloud items, etc.) get no extra line.
+//
+//  Steps for creating a Reparse Point for testing this
+//
+// [in User console] mklink rev_link.txt ..\revisions.txt
+// This does *not* create a visible link, but...
+// [in Admin console] mklink rev_link.txt ..\revisions.txt
+// This creates the symlink, but it is only visible to Admin,
+// unless the User step was executed first.
+//
+// Later note:
+// Actually, all of the above stuff may be completely irrelevant...
+// It may have all been caused by passing incomplete path to GetLinkTarget().
+// I should probably test it someday
+//*****************************************************************************
+static void show_reparse_target(ffdata const * const fptr, uchar attrclr, uchar nameclr)
+{
+   if ((fptr->attrib & FILE_ATTRIBUTE_REPARSE_POINT) == 0) {
+      return;
+   }
+   // Claude: GetLinkTarget() needs the full path, not the bare filename
+   TCHAR szFullSrcPath[MAX_PATH];
+   _stprintf(szFullSrcPath, _T("%s\\%s"), base_path.c_str(), fptr->filename.c_str());
+   TCHAR const *lptr = GetLinkTarget(szFullSrcPath) ;
+   if (lptr == NULL) {
+      return;
+   }
+   ncrlf() ;
+   nputs (n.colorsize, _T("               "));
+   nputs (attrclr, _T("=====> "));
+   nputs (nameclr, lptr);
+}
+#endif
+
 //************************************************************************
 void print1 (ffdata * fptr)
 {
@@ -137,6 +175,10 @@ void print1 (ffdata * fptr)
          // nputsw(n.colordir,           fptr->filename.c_str(), wlen, fptr->mb_len);
          nputs(n.colordir,           fptr->filename.c_str());
       }
+#ifdef _WIN64
+      // Claude: junctions and directory symlinks are folders
+      show_reparse_target(fptr, attrclr, n.colordir);
+#endif
    }
 
    //  display file entry
@@ -184,40 +226,8 @@ void print1 (ffdata * fptr)
       }
          
 #ifdef _WIN64
-      //  if this file is a symlink, try to display the actual file
-      //*****************************************************************************
-      //  Steps for creating a Reparse Point for testing this
-      // 
-      // [in User console] mklink rev_link.txt ..\revisions.txt
-      // This does *not* create a visible link, but...
-      // [in Admin console] mklink rev_link.txt ..\revisions.txt
-      // This creates the symlink, but it is only visible to Admin,
-      // unless the User step was executed first.
-      // 
-      // Later note:
-      // Actually, all of the above stuff may be completely irrelevant...
-      // It may have all been caused by passing incomplete path to GetLinkTarget().
-      // I should probably test it someday
-      //*****************************************************************************
-      if ((fptr->attrib & FILE_ATTRIBUTE_REPARSE_POINT)) {
-         // syslog(L"We found reparse_point\n");
-         ncrlf() ;
-         nputs (n.colorsize, _T("               "));
-         nputs (attrclr, _T("=====> "));
-         // NOTE: GetLinkTarget() needs a full path, not just the bare
-         // filename - it calls CreateFile()/FindFirstFile() on it
-         // directly, which resolve relative to the process's cwd, not
-         // the folder being listed. Without this, results were only
-         // correct when ndir happened to be invoked FROM the folder
-         // containing the reparse point (see read_shortcut_file(),
-         // which already builds a full path the same way for .lnk files).
-         TCHAR szFullSrcPath[MAX_PATH];
-         _stprintf(szFullSrcPath, _T("%s\\%s"), base_path.c_str(), fptr->filename.c_str());
-         TCHAR *lptr = GetLinkTarget(szFullSrcPath) ;
-         _stprintf (tempstr, _T("%s "), lptr);
-         nputs (fptr->color, tempstr);
-      }
-#endif      
+      show_reparse_target(fptr, attrclr, fptr->color);
+#endif
       if (fptr->is_link_file) {
          TCHAR szFilePath[MAX_PATH_LEN];
          if (read_shortcut_file(fptr, szFilePath)) {

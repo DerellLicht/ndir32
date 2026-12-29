@@ -121,6 +121,8 @@ static bool GetAppExecLinkTarget(TCHAR const * const symlink_name,
 }
 
 //*****************************************************************************
+// Claude: returns NULL if the reparse point is not a link (nothing to show)
+//*****************************************************************************
 TCHAR *GetLinkTarget(TCHAR const * const symlink_name) 
 {
    static TCHAR final_file[MAX_FILE_LEN+1] = _T("");
@@ -153,12 +155,20 @@ TCHAR *GetLinkTarget(TCHAR const * const symlink_name)
          _stprintf(final_file, _T("<app execution alias>"));
          return final_file;
       }
+      // Claude: only "name surrogate" tags (symlink, junction) point somewhere
+      // else.  OneDrive and similar tags would just report their own path.
+      if ((fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
+          !IsReparseTagNameSurrogate(fd.dwReserved0)) {
+         return NULL;
+      }
    }
 
    // Open file for querying only (no read/write access).
    HANDLE hdl = CreateFile( symlink_name, 0,
                                 FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                                NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL );
+                                NULL, OPEN_EXISTING,
+                                // Claude: required to open a folder
+                                FILE_FLAG_BACKUP_SEMANTICS, NULL );
                  // &::CloseHandle );
    if ( hdl == INVALID_HANDLE_VALUE ) {
       // h.release();
@@ -183,6 +193,10 @@ TCHAR *GetLinkTarget(TCHAR const * const symlink_name)
       // NOTE: original code never closed this handle - small leak,
       // fixed here while touching this function.
       CloseHandle(hdl);
+   }
+   // Claude: drop the "\\?\" prefix from plain drive-letter paths
+   if (_tcsncmp(final_file, _T("\\\\?\\"), 4) == 0  &&  final_file[5] == _T(':')) {
+      return final_file + 4;
    }
    return final_file;
 }
