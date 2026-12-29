@@ -41,7 +41,7 @@ static void testpause (void)
       nputs (n.colornhead, _T("Press any key to continue (or ESC to exit)"));
       unsigned inkey = get_scode ();
       if (inkey == ESC) {
-         error_exit (DATA_OKAY, NULL);
+         error_exit (DATA_OKAY, nullptr);
       }
 
       if (n.color) {

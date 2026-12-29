@@ -26,7 +26,7 @@ void error_exit(int index, TCHAR* outstr)
    if (index == DATA_OKAY) {
       ;
    }
-   else if (outstr == NULL) {
+   else if (outstr == nullptr) {
       syslog(_T("%s\n"), error_text[index]) ;
    }
    else {

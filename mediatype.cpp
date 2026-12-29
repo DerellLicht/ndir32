@@ -103,7 +103,7 @@ static int GetDeviceConfig(HANDLE hCD)
                             outBuf,                   
                             512,                      
                             &returnedLength,      
-                            NULL                    
+                            nullptr                    
                             );
    if ( !status ) {
        // DebugPrint( 1, "IOCTL failed with error code%d.\n\n", GetLastError() );
@@ -176,7 +176,7 @@ int main (void)
 {
    char szTemp[4096], szName[64];
    HANDLE hCD = CreateFile ("\\\\.\\D:",
-      GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+      GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
 
    GetCDDeviceName (hCD, szTemp, szName);
    // printf("szTemp=[%s]\n", szTemp) ;
@@ -207,7 +207,7 @@ TCHAR *get_cd_device_desc(TCHAR drv)
    drive_path[4] = drv ;
 
    HANDLE hCD = CreateFile (drive_path, 
-      GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+      GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
 
    int cd_cfg = GetDeviceConfig(hCD) ;
    TCHAR *dev_name = get_dev_name(cd_cfg) ;

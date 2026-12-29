@@ -149,7 +149,7 @@ static void info(std::vector<std::wstring>& data)
 //lint -esym(765, dump_target)
 void dump_target(TCHAR *msg)
 {
-   if (msg != NULL) {
+   if (msg != nullptr) {
 #ifdef  USE_SYSLOG   
       syslog(_T("%s"), msg);
 #else
@@ -472,7 +472,7 @@ int main(int argc, char **argv)
    TCHAR* strptr = _tcsrchr(argv[0], _T('\\')) ;
    //  no path present
    if (strptr == 0) {
-      SearchPath(NULL, argv[0], _T(".exe"), MAX_PATH_LEN, ininame, NULL) ;
+      SearchPath(nullptr, argv[0], _T(".exe"), MAX_PATH_LEN, ininame, nullptr) ;
       strptr = _tcsrchr(ininame, _T('\\')) ;
       if (strptr != 0) 
          _tcscpy(strptr, _T("\\ndir.ini")) ;
@@ -550,6 +550,6 @@ int main(int argc, char **argv)
       }
    }
 
-   error_exit(DATA_OKAY, NULL) ;
+   error_exit(DATA_OKAY, nullptr) ;
    return 0 ;
 }

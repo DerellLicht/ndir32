@@ -111,7 +111,7 @@ static void show_reparse_target(ffdata const * const fptr, uchar attrclr, uchar 
    TCHAR szFullSrcPath[MAX_PATH];
    _stprintf(szFullSrcPath, _T("%s\\%s"), base_path.c_str(), fptr->filename.c_str());
    TCHAR const *lptr = GetLinkTarget(szFullSrcPath) ;
-   if (lptr == NULL) {
+   if (lptr == nullptr) {
       return;
    }
    ncrlf() ;
@@ -187,19 +187,19 @@ void print1 (ffdata * fptr)
       switch (n.size_display) {
       case 2:
          // fsize.convert(fptr->fsize / 1000000) ;
-         _stprintf (tempstr, _T("%13s"), convert_to_commas(fptr->fsize / 1000000, NULL));
+         _stprintf (tempstr, _T("%13s"), convert_to_commas(fptr->fsize / 1000000, nullptr));
          nputs (n.colorsize, tempstr);
          nputs (n.colorsize ^ 0x08, _T("M "));
          break;
       case 1:
          // fsize.convert(fptr->fsize / 1000) ;
-         _stprintf (tempstr, _T("%13s"), convert_to_commas(fptr->fsize / 1000, NULL));
+         _stprintf (tempstr, _T("%13s"), convert_to_commas(fptr->fsize / 1000, nullptr));
          nputs (n.colorsize, tempstr);
          nputs (n.colorsize ^ 0x08, _T("K "));
          break;
       default:
          // fsize.convert(fptr->fsize) ;
-         _stprintf (tempstr, _T("%14s "), convert_to_commas(fptr->fsize, NULL));
+         _stprintf (tempstr, _T("%14s "), convert_to_commas(fptr->fsize, nullptr));
          nputs (n.colorsize, tempstr);
          break;
       }

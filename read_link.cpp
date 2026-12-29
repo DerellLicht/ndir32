@@ -88,7 +88,7 @@ char *get_system_message(DWORD errcode)
       FORMAT_MESSAGE_ALLOCATE_BUFFER |
       FORMAT_MESSAGE_FROM_SYSTEM |
       FORMAT_MESSAGE_IGNORE_INSERTS,
-      NULL,
+      nullptr,
       errcode,
       MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // Default language
       (LPSTR) &lpMsgBuf,
@@ -105,7 +105,7 @@ char *get_system_message(DWORD errcode)
       }
       
    } else
-   if (lpMsgBuf == NULL) {
+   if (lpMsgBuf == nullptr) {
       sprintf(msg, "NULL buffer in response from FormatMessage() [%u]", (uint) GetLastError()) ;
    } else 
    {
@@ -143,7 +143,7 @@ HRESULT ResolveShortcut(/*in*/ LPCTSTR lpszShortcutPath,
                         /*out*/ LPTSTR lpszArgsPath
                         )
 {
-   IShellLink* psl = NULL;
+   IShellLink* psl = nullptr;
 
        // buffer that receives the null-terminated string
        // for the drive and path
@@ -161,14 +161,14 @@ HRESULT ResolveShortcut(/*in*/ LPCTSTR lpszShortcutPath,
 
    // Get a pointer to the IShellLink interface
    HRESULT hRes = CoCreateInstance(CLSID_ShellLink,
-                           NULL,
+                           nullptr,
                            CLSCTX_INPROC_SERVER,  //lint !e641
                            IID_IShellLink,
                            (void**)&psl);   //lint !e838
 
    if (SUCCEEDED(hRes)) {
       // Get a pointer to the IPersistFile interface
-      IPersistFile*  ppf     = NULL;
+      IPersistFile*  ppf     = nullptr;
       psl->QueryInterface(IID_IPersistFile, (void **) &ppf); //lint !e534
 
       // IPersistFile is using LPCOLESTR,
@@ -183,7 +183,7 @@ HRESULT ResolveShortcut(/*in*/ LPCTSTR lpszShortcutPath,
       if (SUCCEEDED(hRes)) {
          // Try to find the target of a shortcut,
          // even if it has been moved or renamed
-         // hRes = psl->Resolve(NULL, SLR_UPDATE); //lint !e641
+         // hRes = psl->Resolve(nullptr, SLR_UPDATE); //lint !e641
          // even if it has been moved or renamed.
          // NOTE: SLR_UPDATE alone can make Resolve() pop up a
          // "browse for target" dialog when the target is missing,
@@ -192,7 +192,7 @@ HRESULT ResolveShortcut(/*in*/ LPCTSTR lpszShortcutPath,
          // it; the timeout in the high word of fFlags (here 500ms)
          // bounds how long Resolve() will silently search before
          // giving up and returning a failure code instead of hanging.
-         hRes = psl->Resolve(NULL, SLR_UPDATE | SLR_NO_UI | (500 << 16));
+         hRes = psl->Resolve(nullptr, SLR_UPDATE | SLR_NO_UI | (500 << 16));
          if (SUCCEEDED(hRes)) {
             // Get the path to the shortcut target.
             // NOTE: deliberately NOT passing SLGP_RAWPATH here.
@@ -278,7 +278,7 @@ int main(int argc, char** argv)
    char szFilePath[MAX_PATH];
    char szArgsPath[MAX_PATH];
 
-   CoInitialize(NULL);  //lint !e534
+   CoInitialize(nullptr);  //lint !e534
    // NOTE: HRESULT is an unsigned value!!
    // The HRESULT data type is the same as the SCODE data type.
    // An HRESULT value consists of the following fields:
@@ -306,7 +306,7 @@ int main(int argc, char** argv)
             // printf("found a quote char\n");
             fptr++ ;
             char *tl = _tcsrchr(fptr, '"');
-            if (tl != NULL) {
+            if (tl != nullptr) {
                *tl = 0 ;
             }
             
@@ -339,7 +339,7 @@ bool read_shortcut_file(ffdata * fptr, TCHAR *shortcut_path)
    _stprintf(szFullSrcPath, _T("%s\\%s"), base_path.c_str(), fptr->filename.c_str());   //lint !e560: argument no. 4 should be a pointer (and it is...)
    // syslog(_T("[%s]\n"), szFullSrcPath);
 
-   CoInitialize(NULL);  //lint !e534
+   CoInitialize(nullptr);  //lint !e534
    // NOTE: HRESULT is an unsigned value!!
    // The HRESULT data type is the same as the SCODE data type.
    // An HRESULT value consists of the following fields:
@@ -368,7 +368,7 @@ bool read_shortcut_file(ffdata * fptr, TCHAR *shortcut_path)
             // printf("found a quote char\n");
             sptr++ ;
             TCHAR *tl = _tcsrchr(sptr, '"');
-            if (tl != NULL) {
+            if (tl != nullptr) {
                *tl = 0 ;
             }
             

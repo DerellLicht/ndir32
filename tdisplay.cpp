@@ -31,18 +31,18 @@ static void display_size(ULONGLONG dlen, unsigned slen, unsigned attr)
 {
    if (n.size_display == 2) {
       dlen /= 1000000 ;
-      _stprintf (tempstr, _T("%*s"), slen-1, convert_to_commas(dlen, NULL));
+      _stprintf (tempstr, _T("%*s"), slen-1, convert_to_commas(dlen, nullptr));
       nputs (attr, tempstr);
       nputc(attr ^ 0x08, _T('M')) ;
    } else 
    if (dlen > (ULONGLONG) 999999999  ||  n.size_display == 1) {
       dlen /= 1000 ;
-      _stprintf (tempstr, _T("%*s"), slen-1, convert_to_commas(dlen, NULL));
+      _stprintf (tempstr, _T("%*s"), slen-1, convert_to_commas(dlen, nullptr));
       nputs (attr, tempstr);
       nputc(attr ^ 0x08, _T('K')) ;
    } else 
    {
-      _stprintf (tempstr, _T("%*s"), slen, convert_to_commas(dlen, NULL));
+      _stprintf (tempstr, _T("%*s"), slen, convert_to_commas(dlen, nullptr));
       nputs (attr, tempstr);
    }
 }

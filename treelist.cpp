@@ -88,7 +88,7 @@ static int read_dir_tree (dirs * cur_node)
       result = _getch() ;
       //  check for ESCAPE character
       if (result == ESC) {
-         // error_exit(DATA_OKAY, NULL) ;
+         // error_exit(DATA_OKAY, nullptr) ;
          early_abort = true ;
       }
    }
@@ -374,7 +374,7 @@ static bool const tree_sort_maxlen_rev (dirs const &a, dirs const &b)
 //    if (brothers.size() < 2) {
 //       return ;
 //    }
-//    if (msg != NULL) {
+//    if (msg != nullptr) {
 //       syslog(L"%u: %s\n", level, msg);
 //    }
 //    for(auto &file : brothers) {

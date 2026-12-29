@@ -263,7 +263,7 @@ static void parse_ini_line(TCHAR *iniptr)
    int j ;
 
    eqptr = _tcschr(iniptr, _T('=')) ;
-   if (eqptr == NULL)
+   if (eqptr == nullptr)
       return ;
    *eqptr++ = 0 ; //  NULL-terminate lvalue, point to rvalue
    for (j=0; ndir_ini[j].lvalue != 0; j++) {

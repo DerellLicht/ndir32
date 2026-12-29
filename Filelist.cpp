@@ -142,9 +142,9 @@ static void filehead(void)
 void put_disk_summary(void)
 {
    nputs(n.colornhead, _T("Disk capacity = ")) ;
-   nputs(n.colorxhead, convert_to_commas(diskbytes, NULL)) ;
+   nputs(n.colorxhead, convert_to_commas(diskbytes, nullptr)) ;
    nputs(n.colornhead, _T(" bytes; Free disk space = ")) ;
-   nputs(n.colorxhead, convert_to_commas(diskfree, NULL)) ;
+   nputs(n.colorxhead, convert_to_commas(diskfree, nullptr)) ;
    nputs(n.colornhead, _T(" bytes")) ;
    ncrlf() ;
 }
@@ -183,19 +183,19 @@ static void fileend(void)
       nputs(n.colornhead, _T(" files: ")) ;
 
       // itemp64.convert(dbytes) ;
-      nputs(n.colorxhead, convert_to_commas(dbytes, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(dbytes, nullptr)) ;
       nputs(n.colornhead, _T(" <")) ;
       // itemp64.convert(dsbytes) ;
-      nputs(n.colorxhead, convert_to_commas(dsbytes, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(dsbytes, nullptr)) ;
 
       nputs(n.colornhead, _T(">; Disk: ")) ;
 //    diskbytes = totals1.QuadPart ;
 //    diskfree = frees1.QuadPart ;
       // itemp64.convert(diskfree) ;
-      nputs(n.colorxhead, convert_to_commas(diskfree, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(diskfree, nullptr)) ;
       nputs(n.colornhead, _T(" <")) ;
       // itemp64.convert(diskbytes) ;
-      nputs(n.colorxhead, convert_to_commas(diskbytes, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(diskbytes, nullptr)) ;
       nputs(n.colornhead, _T(">")) ;
       ncrlf() ;
    }
@@ -215,10 +215,10 @@ static void fileend(void)
       nputs(n.colorxhead, tempstr) ;
       nputs(n.colornhead, _T(" files total ")) ;
       // itemp64.convert(dbytes) ;
-      nputs(n.colorxhead, convert_to_commas(dbytes, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(dbytes, nullptr)) ;
       nputs(n.colornhead, _T(" bytes, using ")) ;
       // itemp64.convert(dsbytes) ;
-      nputs(n.colorxhead, convert_to_commas(dsbytes, NULL)) ;
+      nputs(n.colorxhead, convert_to_commas(dsbytes, nullptr)) ;
       nputs(n.colornhead, _T(" bytes of disk space.")) ;
       ncrlf() ;
 

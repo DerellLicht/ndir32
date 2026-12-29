@@ -68,17 +68,17 @@ static bool GetAppExecLinkTarget(TCHAR const * const symlink_name,
    // opening this kind of special file.
    HANDLE hReparse = CreateFile(symlink_name, 0,
                         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                        NULL, OPEN_EXISTING,
+                        nullptr, OPEN_EXISTING,
                         FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT,
-                        NULL);
+                        nullptr);
    if (hReparse == INVALID_HANDLE_VALUE) {
       return false;
    }
 
    BYTE buffer[MAX_REPARSE_BUFFER_SIZE];
    DWORD bytesReturned = 0;
-   if (DeviceIoControl(hReparse, FSCTL_GET_REPARSE_POINT, NULL, 0,
-                       buffer, sizeof(buffer), &bytesReturned, NULL)) {
+   if (DeviceIoControl(hReparse, FSCTL_GET_REPARSE_POINT, nullptr, 0,
+                       buffer, sizeof(buffer), &bytesReturned, nullptr)) {
 
       APPEXECLINK_REPARSE_BUFFER *rb = (APPEXECLINK_REPARSE_BUFFER *) buffer;
 
@@ -103,7 +103,7 @@ static bool GetAppExecLinkTarget(TCHAR const * const symlink_name,
                // this is the string we want: the actual target path
 #ifndef _UNICODE
                WideCharToMultiByte(CP_ACP, 0, p, -1, out_target,
-                                    (int) out_target_chars, NULL, NULL);
+                                    (int) out_target_chars, nullptr, nullptr);
 #else
                wcsncpy(out_target, p, out_target_chars);
 #endif
@@ -159,16 +159,16 @@ TCHAR *GetLinkTarget(TCHAR const * const symlink_name)
       // else.  OneDrive and similar tags would just report their own path.
       if ((fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
           !IsReparseTagNameSurrogate(fd.dwReserved0)) {
-         return NULL;
+         return nullptr;
       }
    }
 
    // Open file for querying only (no read/write access).
    HANDLE hdl = CreateFile( symlink_name, 0,
                                 FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                                NULL, OPEN_EXISTING,
+                                nullptr, OPEN_EXISTING,
                                 // Claude: required to open a folder
-                                FILE_FLAG_BACKUP_SEMANTICS, NULL );
+                                FILE_FLAG_BACKUP_SEMANTICS, nullptr );
                  // &::CloseHandle );
    if ( hdl == INVALID_HANDLE_VALUE ) {
       // h.release();
@@ -178,7 +178,7 @@ TCHAR *GetLinkTarget(TCHAR const * const symlink_name)
    else {
 
       //  this function is only supported by 64-bit gcc toolchains
-      const size_t requiredSize = GetFinalPathNameByHandle( hdl, NULL, 0,
+      const size_t requiredSize = GetFinalPathNameByHandle( hdl, nullptr, 0,
                                                              FILE_NAME_NORMALIZED );
       if ( requiredSize == 0 ) {
          _stprintf(final_file, _T("dest file size is 0"));
