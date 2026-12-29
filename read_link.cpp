@@ -31,9 +31,6 @@
 #include <string>
 #include <tchar.h>
 
-//lint -e10  Expecting '}'
-//lint -esym(534, lstrcpynA)
-
 #ifndef STAND_ALONE
 #include "common.h"
 #include "ndir32.h"
@@ -43,9 +40,6 @@
 typedef unsigned int          uint ;
 
 //**********************************************************************
-//lint -esym(714, strip_newlines)
-//lint -esym(759, strip_newlines)
-//lint -esym(765, strip_newlines)
 void strip_newlines(char *rstr)
 {
    int slen = (int) _tcslen(rstr) ;
@@ -62,9 +56,6 @@ void strip_newlines(char *rstr)
 }
 
 //*************************************************************
-//lint -esym(714, get_system_message)
-//lint -esym(759, get_system_message)
-//lint -esym(765, get_system_message)
 char *get_system_message(DWORD errcode)
 {
    // static char msg[261] ;
