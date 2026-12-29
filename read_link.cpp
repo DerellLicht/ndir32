@@ -8,9 +8,10 @@
 // 
 // .lnk files (like showin.lnk) — these are shortcuts. Not a filesystem link at all — a
 // shortcut is just an ordinary file (a COM structured-storage/binary blob) that Explorer
-// knows how to interpret, containing a stored path, working directory, icon, etc. Resolving
-// one means parsing that file's contents via IShellLink, which is exactly what your
-// ResolveShortcut() in read_link.cpp does.
+// knows how to interpret, containing a stored path, working directory, icon, etc. 
+// Resolving one means parsing that file's contents via IShellLink, 
+// which is exactly what your ResolveShortcut() in read_link.cpp does.
+// 
 // Links created via mklink — these are symbolic links (or junctions, if created with mklink
 // /J, which is directory-only). Both are true filesystem-level constructs implemented as
 // reparse points — the OS itself resolves them transparently at the
@@ -18,9 +19,16 @@
 // 
 // So the real distinction isn't "soft vs. hard" — it's shortcut (an ordinary file
 // Explorer/your code interprets) vs. symbolic link/junction (an OS-level reparse point the
-// filesystem resolves). That maps cleanly onto the two code paths already in your ndir.md
-// notes: ResolveShortcut() for .lnk files, and the GetLinkTarget()/reparse-tag logic for
+// filesystem resolves). 
+// That maps cleanly onto the two code paths already in your ndir.md notes: 
+// ResolveShortcut() for .lnk files, and the GetLinkTarget()/reparse-tag logic for
 // mklink-created links.
+// 
+// Claude: folder link examples on Windows 10, list them with:  dir /al C:\Users
+//   C:\Users\All Users    -> C:\ProgramData     symbolic link (like mklink /D)
+//   C:\Users\Default User -> C:\Users\Default   junction      (like mklink /J)
+// Old-name folder links in your user profile (Application Data, etc.) are junctions.
+//   c:\Users\<username> also contains a number of junction links
 //*********************************************************************************************
 
 // #define  STAND_ALONE    1
