@@ -1,5 +1,8 @@
 # NDIR32/64 Changelog
 
+## [2.74] - 2026-12-29
+- add support for third kind of link files
+
 ## [2.73] - 2026-09-28
 - fixed: dirtree: "sort on size" sorts by sub-file counts
 
