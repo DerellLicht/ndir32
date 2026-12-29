@@ -13,15 +13,14 @@
 #include "ndir32.h"
 #include "conio32.h"
 
+std::vector<ffdata> flist {};
+
 //*************************************************************
 #define  MAX_EXCL_COUNT    20
 static TCHAR excl[MAX_EXCL_COUNT][MAX_EXT_SIZE+1] ; //  allocate dynamically??
 static int  exclcount = 0 ;     //  number of exclusion filespecs
 
-std::vector<ffdata> flist {};
 //*************************************************************
-//lint -esym(533, update_exclusion_list)
-//lint -esym(745, update_exclusion_list)
 void update_exclusion_list(TCHAR *extptr)
 {
    if (exclcount < MAX_EXCL_COUNT) {
