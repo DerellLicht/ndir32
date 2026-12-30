@@ -154,7 +154,6 @@ static int update_switches (TCHAR *argstr)
 //**********************************************************
 void parse_command_string (TCHAR *cmdstr)
 {
-   TCHAR *extptr;
    int slen;
 
    switch (*cmdstr) {
@@ -185,15 +184,8 @@ void parse_command_string (TCHAR *cmdstr)
 
       case '!':
          cmdstr++;              //  skip the switch char
-         _tcscpy (tempstr, cmdstr);
-
-         //  process exclusion extentions...
-         extptr = _tcschr (tempstr, '.');
-         //  why worry about length of extension??
-         // if (extptr != 0 && _tcslen (extptr) <= 4) 
-         if (extptr != 0) {
-            update_exclusion_list(extptr) ;
-         }
+         //  Claude: exclusion filespec, such as ntuser* or .cpp
+         update_exclusion_list(cmdstr) ;
          break;
 
       default:

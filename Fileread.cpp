@@ -6,8 +6,10 @@
 //*****************************************************************
 
 #include <windows.h>
+#include <shlwapi.h>  //  Claude: PathMatchSpecW()
 #include <stdio.h>
 #include <tchar.h>
+#include <algorithm>
 
 #include "common.h"
 #include "ndir32.h"
@@ -16,51 +18,51 @@
 std::vector<ffdata> flist {};
 
 //*************************************************************
-#define  MAX_EXCL_COUNT    20
-static TCHAR excl[MAX_EXCL_COUNT][MAX_EXT_SIZE+1] ; //  allocate dynamically??
-static int  exclcount = 0 ;     //  number of exclusion filespecs
+//  Claude: exclusion filespecs from the '!' option.
+//  Each is a filename pattern using '*' and '?' wildcards.
+static std::vector<std::wstring> excl {};
 
 //*************************************************************
-void update_exclusion_list(TCHAR *extptr)
+//  Claude: add one '!' filespec to the exclusion list.
+//  A spec starting with '.' is an extension, so '!.cpp' still
+//  works as before; it is stored as '*.cpp'.
+//*************************************************************
+void update_exclusion_list(const TCHAR *fspec)
 {
-   if (exclcount < MAX_EXCL_COUNT) {
-      _tcsncpy (excl[exclcount], extptr, MAX_EXT_SIZE);
-      excl[exclcount][MAX_EXT_SIZE] = 0 ;
-      exclcount++;
+   std::wstring spec { fspec } ;
+   if (spec.empty()) {
+      return ;
    }
+   if (spec.front() == L'.') {
+      spec.insert(0, 1, L'*');
+   }
+   excl.push_back(spec);
 }
 
 //*************************************************************
-//  Compare file list against exclusion list, then remove 
-//  excluded files.  For now, this will seek only extensions.
+//  Claude: true if filename matches any exclusion filespec.
+//  PathMatchSpec() is the standard WinAPI wildcard matcher;
+//  it compares the whole name and ignores case.
+//*************************************************************
+static bool is_excluded(const ffdata& ftemp)
+{
+   return std::any_of(excl.begin(), excl.end(), 
+      [&ftemp](const std::wstring& spec) {
+         return PathMatchSpecW(ftemp.filename.c_str(), spec.c_str()) != FALSE;
+      });
+}
+
+//*************************************************************
+//  Claude: remove excluded entries (files and folders)
+//  from the file list.
 //*************************************************************
 static void process_exclusions (void)
 {
-   // dump_target(_T("sorted element(s)\n"));
-   for (int idxExcl = 0; idxExcl < exclcount; idxExcl++) {
-      unsigned idxHead ;
-      unsigned ltcount = flist.size() ;
-      // dputsf(L"lcount (before): %u\n", ltcount);
-      for (idxHead=0 ; idxHead< ltcount ; idxHead++) {
-         // ftemp = flist[idxHead];
-try_next_element:
-         if (strcmpiwc (flist[idxHead].ext.c_str(), excl[idxExcl])) {
-            //  Scan file name and extension for equality.
-            //  If both filename and extension are equal, delete one.
-            flist.erase(flist.begin()+idxHead) ;
-            ltcount-- ;
-            //  we don't want to increment idxHead after deleting element;
-            //  it is now pointing to the next element in array
-            if (idxHead < ltcount) {
-               goto try_next_element ;
-            }
-         }
-      }  //lint !e850 
-      filecount = flist.size() ;
-      // dputsf(L"lcount (after): %u/%u\n", ltcount, filecount);
-      // syslog(_T("target size: %u elements\n"), target.size());
+   if (excl.empty()) {
+      return ;
    }
-   // dump_target(_T("erased element(s)\n"));
+   flist.erase(std::remove_if(flist.begin(), flist.end(), is_excluded), flist.end());
+   filecount = flist.size() ;
 }
 
 //*********************************************************************

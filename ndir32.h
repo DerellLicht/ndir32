@@ -193,7 +193,7 @@ void batch_set_right_str(TCHAR *instr);
 //  fileread.cpp
 void clear_existing_file_list(void);
 //lint -esym(532, update_exclusion_list)  Return mode of function inconsistent with line 28, file Fileread.cpp
-void update_exclusion_list(TCHAR *extptr);
+void update_exclusion_list(const TCHAR *fspec);
 void file_listing(void);
 
 //  ndisplay.cpp

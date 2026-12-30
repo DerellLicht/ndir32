@@ -189,7 +189,7 @@ obtained by typing NDIR -? :
   (pause-on-full-screen, clear-screen-before-listing, 
    select number of columns and amount of file info shown).
 
-- File exclusion (list all files EXCEPT *.ult, for example).
+- File exclusion (list all files EXCEPT *.ult or ntuser*, for example).
 
 - Full directory TREE, showing size of current directory
   as well as current directories PLUS subdirectories.
@@ -286,6 +286,11 @@ USAGE:  NDIR <filespecs> -options or /options !<exclusions>
             (This format can be redirected to a batch file)
    ["string"  specifies a string BEFORE each filename (Batch mode)
    ]"string"  specifies a string AFTER  each filename (Batch mode)
+
+   !filespec  Exclude files and folders whose names match filespec.
+              Wildcards * and ? are allowed: !ntuser*  !*.bak
+              !.cpp is shorthand for !*.cpp
+              Repeat for more than one.  Not used in dir TREE mode.
 
 NOTE: items with a * after the flag are TOGGLES
  
