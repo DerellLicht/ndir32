@@ -41,6 +41,29 @@ void update_exclusion_list(const TCHAR *fspec)
 //  PathMatchSpec() is the standard WinAPI wildcard matcher;
 //  it compares the whole name and ignores case.
 //*************************************************************
+// Claude:
+// The middle part is a lambda: a small function with no name, written right where it's used. 
+// So there are two functions, and each return belongs to its own. 
+// The inner one answers "does the name match this one filespec?". 
+// std::any_of calls it for each entry in excl, stopping at the first "yes". 
+// The outer return passes that overall yes/no back to whoever called is_excluded. 
+// (!= FALSE just turns the Windows BOOL, which is an integer, into a C++ bool.)
+// 
+// [&ftemp] isn't a cast. The square brackets start a lambda, and list which outside 
+// variables it may use, called the capture list. 
+// A lambda can't see the enclosing function's local variables unless you list them. 
+// & means "by reference", so it uses the original ftemp without copying it. 
+// (const std::wstring& spec) is then its ordinary parameter list.
+// 
+// It does the same job as this loop, which you may find easier to read:
+// 
+// for (const std::wstring& spec : excl) {
+//    if (PathMatchSpecW(ftemp.filename.c_str(), spec.c_str())) {
+//       return true;
+//    }
+// }
+// return false;
+//*************************************************************
 static bool is_excluded(const ffdata& ftemp)
 {
    return std::any_of(excl.begin(), excl.end(), 
