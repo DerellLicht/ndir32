@@ -290,6 +290,9 @@ USAGE:  NDIR <filespecs> -options or /options !<exclusions>
    !filespec  Exclude files and folders whose names match filespec.
               Wildcards * and ? are allowed: !ntuser*  !*.bak
               !.cpp is shorthand for !*.cpp
+              !.*   excludes names starting with a dot
+              In NDIR.INI, put one !filespec per line. A local NDIR.INI
+              is used only when NDIR is run from that folder.
               Repeat for more than one.  Not used in dir TREE mode.
 
 NOTE: items with a * after the flag are TOGGLES
