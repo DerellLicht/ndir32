@@ -6,7 +6,7 @@ Fremont, CA
 
 Web:   https://derelllicht.42web.io/ndir_info.html
 
-****************************************************************************************
+---
 This project is licensed under Creative Commons CC0 1.0 Universal;  
 
 See the [License](LICENSE.txt) file for detailed information about this license
@@ -54,17 +54,16 @@ any code that Claude and I wrote together, was entirely owned by me, and was
 released under Creative Commons CC0 license (the same license that I use for my programs).
 
 ****************************************************************************************
-<pre>
 NOTES: 
 
-> As of version 2.54 (Sep 2022), NDIR is now a 64-bit program.
+- As of version 2.54 (Sep 2022), NDIR is now a 64-bit program.
   This was necessary in order to support resolving target filename from symlinks
   
-> In V2.58 (May 2023), removed /mm (list multimedia info) option, moved to media_list utility  
+- In V2.58 (May 2023), removed /mm (list multimedia info) option, moved to media_list utility  
 
-> In V2.64 (March 2025), converted to Unicode, to support int'l filenames
+- In V2.64 (March 2025), converted to Unicode, to support int'l filenames
 
-****************************************************************************************
+---
 
 NDIR - The directory lister.
 
@@ -72,13 +71,13 @@ This program is a color directory lister with many options.  In addition
 to the standard file-display options, it also offers special display
 options to:
 
-   ->  Display drive summaries for all disk drives in your system
-   ->  Display a complete, recursive directory tree that shows summary
-       information for all subdirectories on a drive.  *NO OTHER*
-       color directory lister shows as much information in the TREE
-       view as NDIR does!!
-   ->  Batch mode: enables user to create batch files from lists
-       of filenames in a directory.
+   - Display drive summaries for all disk drives in your system
+   - Display a complete, recursive directory tree that shows summary
+     information for all subdirectories on a drive.  *NO OTHER*
+     color directory lister shows as much information in the TREE
+     view as NDIR does!!
+   - Batch mode: enables user to create batch files from lists
+     of filenames in a directory.
 
 The NDIR software package contains the 64-bit version of NDIR.  
 It properly handles long filenames under WinNT.
@@ -90,7 +89,7 @@ So I will be unable to process any requests for changes to that utility.
 
 ***************************************************************************
 
-                                Installation
+## Installation
 
 The only installation required by NDIR is to place *.EXE and NDIR.INI
 somewhere in your path, so they can be located when you run them from a DOS prompt.
@@ -99,7 +98,7 @@ it will be created with default values, the first time the program is run.
 
 ***************************************************************************
 
-- Program configuration
+## Program configuration
 
 Ndir is now configured via a configuration file, called NDIR.INI.  
 *All* of the executables use the same configuration file.  A default INI
@@ -129,9 +128,10 @@ regardless of what I do to internal data formats.
 
 ***************************************************************************
 
-History of changes:
+## History of changes
 
-See revisions.txt for detailed revision history.
+See `CHANGELOG.md` for detailed, but recent, revision history.
+See `revs.history.txt` for older history.
 
 The -o option now has a required following numeric digit (i.e., it is 
 specified as -o0, -o1, or -o2). More options will probably follow this 
@@ -150,7 +150,7 @@ network drives from the 32-bit programs; I haven't yet figured out
 that trick.  
 
 ***************************************************************************
-                Handling System/Hidden/Readonly files
+## Handling System/Hidden/Readonly files
 
 NDIR can now display S/H/R files with a background color selected by the user.  
 The foreground color is determined by the file attribute, with the BRIGHT bit set, 
@@ -242,6 +242,7 @@ This is a list of the command-line switches supported by NDIR.
 
 This list can also be obtained by typing 'NDIR /?'
 
+<pre>
 USAGE:  NDIR <filespecs> -options or /options !<exclusions>
 
  OPTIONS                      FUNCTIONS
@@ -296,11 +297,12 @@ USAGE:  NDIR <filespecs> -options or /options !<exclusions>
               Repeat for more than one.  Not used in dir TREE mode.
 
 NOTE: items with a * after the flag are TOGGLES
+</pre>
  
 ***************************************************************************
                      
-NOTES on using command-line switches:
--------------------------------------
+## NOTES on using command-line switches:
+
 NDIR's functionality can be modified in three ways:
 
 1. Type NDIR <options> as documented above.
@@ -393,4 +395,3 @@ copy ndirzip.bat b:
 copy nupdate.bat b:
 
 ------------------------------------------------
-</pre>
