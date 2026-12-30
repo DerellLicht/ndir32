@@ -1,8 +1,6 @@
 //*****************************************************************
-//  Copyright (c) 1998-2025 Derell Licht                       
+//  Copyright (c) 1998-2026 Derell Licht                       
 //  FILEREAD.CPP - NDIR file-reading routines
-//                                                                 
-//  Written by:  Derell Licht
 //*****************************************************************
 
 #include <windows.h>
