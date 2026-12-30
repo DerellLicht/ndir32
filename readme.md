@@ -1,10 +1,34 @@
-NDIR - The Ultimate Color Directory Program
+NDIR - The Ultimate Color Directory Lister
 
 Written by:  
 Derell Licht  
 Fremont, CA  
 
 Web:   https://derelllicht.42web.io/ndir_info.html
+
+Repo:  https://github.com/DerellLicht/ndir32
+
+## History
+Back in the early MS-DOS days, there were a number of different color directory listers (CDLs)
+being distributed via various avenues; 
+The ones that I remember are `HotDir`, `1Dir`, `XTDir`... there are others that I *should* 
+recall, but have been lost to time...
+
+I was just starting out learning `C`, using Borland's Turbo C IDE, and wanted a project 
+to work on; so I started integrating the various capabilities of the other CSLs into one 
+program, and `NewDir` was born; later shortened to NDIR.  I have been actively developing 
+it ever since.
+
+The following table shows the major program transition dates
+
+| Date | porting target |
+| --- | --- |
+| Late 1980s | original 16-bit development |
+| 2000 | added .ini support |
+| ca 2002 | began 32-bit ndir32 build for Win95+ |
+| ca 2006 | moved to WinXP, deprecated ndir16 |
+| 2022 | moved to 64-bit build |
+| 2026 | full Unicode filename support |
 
 ---
 This project is licensed under Creative Commons CC0 1.0 Universal;  
@@ -18,8 +42,7 @@ See [Changelog](CHANGELOG.md) for the full revision history.
 
 ## building the application
 This application is built using the MinGW toolchain; 
-I recommend the [TDM](http://tdm-gcc.tdragon.net/) distribution, 
-to avoid certain issues with library accessibility. 
+I recommend the [Cygwin](https://www.cygwin.com/) distribution.
 The makefile also requires certain Cygwin tools (rm, make, etc).
 
 ## NOTE: this program requires my `der_libs` submodule
@@ -34,7 +57,7 @@ you can recover the submodule later, with this command:
 In the current release of this program, a number of features are working
 perfectly now, that have never previously worked quite right.
 
-I owe this accomplishment to https://claude.ai/new, who advised me on implementation
+I owe this accomplishment to [Claude AI](https://claude.ai/new), who advised me on implementation
 details that I have never previously been able to get clear info on.
 In some cases, he even wrote code for me, with clear comments that 
 explained the issues that were involved in the code.  
@@ -120,12 +143,6 @@ directory, you can make a copy of the INI file there, and put different
 settings in it.  For example, you might want /2 normally, but want /6 in 
 directories with many files.  NDIR.INI lets you easily do this!!
 
-Another advantage of using INI files is that you'll never lose your settings 
-if I revise the program, as has periodically happened in the past.  There's 
-also no need to do the NDIRMOD trick to copy configurations from one program 
-to another.  The INI format is guaranteed to remain valid in the future, 
-regardless of what I do to internal data formats.
-
 ***************************************************************************
 
 ## History of changes
@@ -141,13 +158,6 @@ good idea to place it FIRST in a group of switches, to avoid ambiguity in
 interpretation.  In other words, if you want a single-column display, it's 
 better to specify -1tr rather than -tr1, in case I later add a numeric option 
 to the -r switch!!
-
-Converted both programs to use an INI file for configuration.  NDIRMOD has now 
-been eliminated, and in fact won't work at all.
-
-There's still a small problem with determining the cluster size on
-network drives from the 32-bit programs; I haven't yet figured out
-that trick.  
 
 ***************************************************************************
 ## Handling System/Hidden/Readonly files
@@ -204,32 +214,13 @@ obtained by typing NDIR -? :
 - A "batch" mode which can assist you in creating batch files.
 
 
-WHAT DOESN'T NDIR DO THAT EVERY DIR LISTER DOES OR DOESN'T ? ?
-
-Functions that are NOT supported (because I ran out of time before other
-projects developed), but may be added if interest is shown, are:
-
-- Compressed FAT32 drives are not reported correctly.  This will be added 
-  if anyone tells me they are using disk compression; with huge disks so 
-  cheap, I'm assuming nobody is paying the performance penalty.
-
-- Support for global subdirectories; i.e., search for files across all
-  subdirectories under current default. The framework for implementing 
-  this is in place, but it would take a fair amount of work to finish 
-  it, and I'm waiting to see if anyone cares.
-
-- Ability to search for files with only a certain attribute or combination
-  of attributes.
-
-- Anything else that I didn't think of, and nobody's requested.
-
 ***************************************************************************
 
 WHO ARE YOU ? ?  (who-who. who-who.)
 
 I am a retired Software Engineer, living in Fremont, CA.  I started out as a
 digital hardware engineer, but discovered that software is more fun!!!
-I have professional experience with C (mostly), numerous assemblers, 
+I have professional experience with C and C++ (mostly), numerous assemblers, 
 PASCAL, Visual Basic (but I got better), and DBASE III (don't laugh).  
 
 ***************************************************************************
