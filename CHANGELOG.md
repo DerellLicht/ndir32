@@ -2,6 +2,7 @@
 
 ## [2.75] - 2026-12-29
 - expand exclusions to support filenames with wildcards, not just extensions
+- excluding an extension now needs the wildcard: !*.cpp, not !.cpp
 
 ## [2.74] - 2026-12-29
 - add support for link files that are folders

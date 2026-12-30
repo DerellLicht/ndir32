@@ -24,9 +24,8 @@ static std::vector<std::wstring> excl {};
 
 //*************************************************************
 //  Claude: add one '!' filespec to the exclusion list.
-//  A spec starting with '.' is an extension, so '!.cpp' still
-//  works as before; it is stored as '*.cpp'.
-//  But '.*' or '.?' means dot files (names starting with '.').
+//  The spec must match the whole name: '*.cpp' is all .cpp
+//  files, while '.*' is all names starting with a dot.
 //  Quotes are removed, since ndir.ini lines keep them.
 //*************************************************************
 void update_exclusion_list(const TCHAR *fspec)
@@ -35,10 +34,6 @@ void update_exclusion_list(const TCHAR *fspec)
    spec.erase(std::remove(spec.begin(), spec.end(), L'"'), spec.end());
    if (spec.empty()) {
       return ;
-   }
-   bool dot_files = (spec.rfind(L".*", 0) == 0  ||  spec.rfind(L".?", 0) == 0) ;
-   if (spec.front() == L'.'  &&  !dot_files) {
-      spec.insert(0, 1, L'*');
    }
    excl.push_back(spec);
 }
