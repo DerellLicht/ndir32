@@ -349,49 +349,50 @@ in front of (filename) and which goes after.
 Let's look at some examples of NDIR batch-mode commands.
 Assume that the following files are in the current subdirectory;
 
-NDINSTAL.C          NDINSTAL.EXE
-NDIR.C              NDIR.DOC
-NDIR.EXE            NDIR.HLP
-NDIR.TXT            NDIRMOD.C
-NDIRMOD.EXE         NDIRSRC.BAT
-NDIRZIP.BAT         NUPDATE.BAT
+```
+NDINSTAL.C          NDINSTAL.EXE  
+NDIR.C              NDIR.DOC  
+NDIR.EXE            NDIR.HLP  
+NDIR.TXT            NDIRMOD.C  
+NDIRMOD.EXE         NDIRSRC.BAT  
+NDIRZIP.BAT         NUPDATE.BAT  
+```
 
 Here are some sample commands and their outputs:
-------------------------------------------------
 
-   NDIR -B *.BAT
+- `NDIR -B *.BAT`
 
-This will list all BAT files, in single-column, with no other information.
-The output looks like:
+This will list all BAT files, in single-column, with no other information.  
+The output looks like:  
 
+```
 ndirscr.bat
 ndirzip.bat
 nupdate.bat
+```
 
-------------------------------------------------
 
-   NDIR -B *.TXT *.DOC ["PRINT " >printit.bat
+- `NDIR -B *.TXT *.DOC ["PRINT " >printit.bat`
 
 The output from this command will be a list of all DOC and TXT files,
 preceded by "print ", and these lines will be written to a file 
 called PRINTIT.BAT .  The contents of PRINT.BAT will be:
 
+```
 print ndir.doc
 print ndir.txt
+```
 
-------------------------------------------------
+- `NDIR -B *.EXE *.BAT ["COPY " ]" B:" >copyexec.bat`
 
-   NDIR -B *.EXE *.BAT ["COPY " ]" B:" >copyexec.bat
-
-This will list all EXE and BAT files, preceded by 'copy ' and followed by ' b:'.
-The output of NDIR will be written to COPYEXEC.BAT.
+This will list all EXE and BAT files, preceded by 'copy ' and followed by ' b:'.  
+The output of NDIR will be written to COPYEXEC.BAT.  
 The output:
-
+```
 copy ndinstal.exe b:
 copy ndir.exe b:
 copy ndirmod.exe b:
 copy ndirsrc.bat b:
 copy ndirzip.bat b:
 copy nupdate.bat b:
-
-------------------------------------------------
+```
