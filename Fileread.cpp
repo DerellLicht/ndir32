@@ -66,6 +66,10 @@ void update_exclusion_list(const TCHAR *fspec)
 //*************************************************************
 static bool is_excluded(const ffdata& ftemp)
 {
+   // If you ever want to get comfortable with [Lambda functions], 
+   // just read one as "a tiny function written in the spot where it's needed". 
+   // [ ] is what it borrows from the surrounding code, 
+   // ( ) is its parameters, and { } is its body. 
    return std::any_of(excl.begin(), excl.end(), 
       [&ftemp](const std::wstring& spec) {
          return PathMatchSpecW(ftemp.filename.c_str(), spec.c_str()) != FALSE;
